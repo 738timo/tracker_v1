@@ -4,6 +4,7 @@ from dash import Input, Output, State, ctx, dcc
 
 from components.headers import header_default, header_investments
 from components.nav import NAV, make_navlink, sidebar
+from config.settings import DASH_DEBUG, HOST, PORT
 from config.ui import DEFAULT_COLOR_SCHEME, mantine_theme
 from pages import dashboard as dash_page
 from pages import investments as inv
@@ -146,4 +147,8 @@ def toggle_columns_drawers(n_a_btn, n_s_btn, n_a_save, n_s_save, a_open, s_open)
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host=HOST,
+        port=PORT,
+        debug=DASH_DEBUG,
+    )
