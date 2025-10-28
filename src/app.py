@@ -1,14 +1,12 @@
 import dash
 import dash_mantine_components as dmc
-from dash import dcc, html, Input, Output, State, ctx
-from dash_iconify import DashIconify
+from dash import Input, Output, State, ctx, dcc
 
-from config.ui import mantine_theme, DEFAULT_COLOR_SCHEME
-from components.nav import sidebar, NAV, make_navlink
 from components.headers import header_default, header_investments
-from pages import investments as inv
+from components.nav import NAV, make_navlink, sidebar
+from config.ui import DEFAULT_COLOR_SCHEME, mantine_theme
 from pages import dashboard as dash_page
-
+from pages import investments as inv
 
 app = dash.Dash(
     __name__,
@@ -35,7 +33,7 @@ app.layout = dmc.MantineProvider(
                 dmc.AppShellHeader(
                     dmc.Box(
                         id="app-header-slot",
-                        style={"borderBottom": "1px solid var(--mantine-color-default-border)"}
+                        style={"borderBottom": "1px solid var(--mantine-color-default-border)"},
                     )
                 ),
                 sidebar("/"),
@@ -44,7 +42,6 @@ app.layout = dmc.MantineProvider(
         ),
     ],
 )
-
 
 
 # --- Callbacks: swap header by route ---
@@ -96,8 +93,8 @@ def update_invest_body(pathname, tab):
         raise dash.exceptions.PreventUpdate
     if tab in (None, "overview"):
         from components.sections import (
-            overview_card,
             assets_section_card,
+            overview_card,
             sold_investments_card,
         )
 
@@ -135,9 +132,7 @@ def _toggle_tx_filter(n_open, n_apply, opened):
     State("sold-cols-drawer", "opened"),
     prevent_initial_call=True,
 )
-def toggle_columns_drawers(
-    n_a_btn, n_s_btn, n_a_save, n_s_save, a_open, s_open
-):
+def toggle_columns_drawers(n_a_btn, n_s_btn, n_a_save, n_s_save, a_open, s_open):
     trig = ctx.triggered_id
     if trig == "assets-cols-btn":
         return True, False

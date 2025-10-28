@@ -1,16 +1,30 @@
-import dash_mantine_components as dmc
-
 DEFAULT_COLOR_SCHEME = "dark"
 
 TOKENS = {
     "colors": {
         "brand": [
-            "#eef2ff","#e0e7ff","#c7d2fe","#a5b4fc","#818cf8",
-            "#7C82FF","#6f74f0","#6469de","#575cc8","#4a4fb2"
+            "#eef2ff",
+            "#e0e7ff",
+            "#c7d2fe",
+            "#a5b4fc",
+            "#818cf8",
+            "#7C82FF",
+            "#6f74f0",
+            "#6469de",
+            "#575cc8",
+            "#4a4fb2",
         ],
         "gray": [
-            "#0b0f14","#11161d","#151c24","#1b242e","#223042",
-            "#2a3b50","#33485f","#3f5873","#4a6684","#597a9f"
+            "#0b0f14",
+            "#11161d",
+            "#151c24",
+            "#1b242e",
+            "#223042",
+            "#2a3b50",
+            "#33485f",
+            "#3f5873",
+            "#4a6684",
+            "#597a9f",
         ],
     },
     "radius": {"sm": 8, "md": 12, "lg": 16},
@@ -22,6 +36,7 @@ TOKENS = {
         "lg": "0 10px 25px rgba(0,0,0,.12)",
     },
 }
+
 
 def mantine_theme(scheme: str = DEFAULT_COLOR_SCHEME) -> dict:
     return {
@@ -40,8 +55,8 @@ def mantine_theme(scheme: str = DEFAULT_COLOR_SCHEME) -> dict:
         },
         "components": {
             "Button": {"defaultProps": {"size": "md"}},
-            "Paper":  {"defaultProps": {"shadow": "sm", "radius": "lg"}},
-            "Card":   {"defaultProps": {"shadow": "sm", "radius": "lg", "withBorder": True}},
+            "Paper": {"defaultProps": {"shadow": "sm", "radius": "lg"}},
+            "Card": {"defaultProps": {"shadow": "sm", "radius": "lg", "withBorder": True}},
             "Container": {"defaultProps": {"size": "xl"}},
         },
     }
