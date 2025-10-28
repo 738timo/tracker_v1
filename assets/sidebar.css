@@ -1,0 +1,49 @@
+/* assets/sidebar.css */
+
+/* Smooth width transition + hide overflow for the rail */
+.sidebar {
+  transition: width 180ms ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide labels and right chevrons when collapsed */
+.sidebar.is-collapsed .mantine-NavLink-label {
+  display: none !important;
+}
+
+.sidebar.is-collapsed .mantine-NavLink-rightSection {
+  display: none !important;
+}
+
+/* Compact height in rail mode */
+.sidebar.is-collapsed .mantine-NavLink-root {
+  min-height: 36px;
+}
+
+/* Tighter padding when collapsed; center icons */
+.sidebar .navlink .mantine-NavLink-root {
+  transition: padding 120ms ease;
+}
+
+.sidebar.is-collapsed .navlink .mantine-NavLink-root {
+  justify-content: center;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Optional: truncate the brand text in rail mode */
+.sidebar.is-collapsed .brand-label {
+  display: none !important;
+}
+
+/* Scroll area should fill the middle region */
+.sidebar .sidebar-scrollarea {
+  flex: 1 1 auto;
+}
+
+/* assets/sidebar.css */
+.mantine-NavLink-root:hover {
+  background: var(--mantine-color-default-hover);
+}
