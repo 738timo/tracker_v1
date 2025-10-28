@@ -1,0 +1,7 @@
+black==24.8.0
+ruff==0.6.8
+isort==5.13.2
+pre-commit==4.0.1
+
+python-dotenv>=1.0
+pytest
