@@ -1,6 +1,6 @@
 import dash_mantine_components as dmc
 
-from components.sections import (
+from src.components.sections import (
     assets_section_card,
     overview_card,
     sold_investments_card,
