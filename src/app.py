@@ -2,12 +2,12 @@ import dash
 import dash_mantine_components as dmc
 from dash import Input, Output, State, ctx, dcc
 
-from components.headers import header_default, header_investments
-from components.nav import NAV, make_navlink, sidebar
-from config.settings import DASH_DEBUG, HOST, PORT
-from config.ui import DEFAULT_COLOR_SCHEME, mantine_theme
-from pages import dashboard as dash_page
-from pages import investments as inv
+from src.components.headers import header_default, header_investments
+from src.components.nav import NAV, make_navlink, sidebar
+from src.config.settings import DASH_DEBUG, HOST, PORT
+from src.config.ui import DEFAULT_COLOR_SCHEME, mantine_theme
+from src.pages import dashboard as dash_page
+from src.pages import investments as inv
 
 app = dash.Dash(
     __name__,
