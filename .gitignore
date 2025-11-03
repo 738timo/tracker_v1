@@ -29,3 +29,18 @@ build/
 
 # Dash/Plotly temp
 *.log
+
+# Bytecode/Cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Envs & Secrets
+.env
+.env.*
+
+# DB/Datendateien
+*.db
+*.sqlite
+*.sqlite3
+data/**.db

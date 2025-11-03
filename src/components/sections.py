@@ -1,4 +1,5 @@
 import dash_mantine_components as dmc
+from dash import dcc
 from dash_iconify import DashIconify
 
 from .drawers import columns_drawer
@@ -112,12 +113,12 @@ def overview_card():
                             dmc.SegmentedControl(
                                 id="perf-range",
                                 data=[
-                                    {"label": "1W", "value": "1w"},
-                                    {"label": "1M", "value": "1m"},
-                                    {"label": "YTD", "value": "ytd"},
-                                    {"label": "1J", "value": "1y"},
-                                    {"label": "3J", "value": "3y"},
-                                    {"label": "5J", "value": "5y"},
+                                    {"label": "1w", "value": "1w"},
+                                    {"label": "1m", "value": "1m"},
+                                    {"label": "ytd", "value": "ytd"},
+                                    {"label": "1y", "value": "1y"},
+                                    {"label": "3y", "value": "3y"},
+                                    {"label": "5y", "value": "5y"},
                                     {"label": "All-time", "value": "all"},
                                 ],
                                 value="all",
@@ -351,12 +352,20 @@ def sold_investments_card():
     )
 
 
+# Add this import at the top of sections.py if not already there:
+
+
+# Replace your entire transactions_card() function with this:
 def transactions_card():
+    """Transactions table with SIMPLE working sorting"""
     return dmc.Card(
         withBorder=True,
         padding="md",
         radius="lg",
         children=[
+            # Hidden store for sort state
+            dcc.Store(id="tx-sort-col", data="date"),
+            dcc.Store(id="tx-sort-dir", data="desc"),
             dmc.CardSection(
                 inheritPadding=True,
                 py="sm",
@@ -365,11 +374,22 @@ def transactions_card():
                     justify="space-between",
                     align="center",
                     children=[
-                        dmc.Title("Transaktionen", order=3),
+                        dmc.Group(
+                            [
+                                dmc.Title("Transactions", order=3),
+                                dmc.Badge(
+                                    id="transactions-count-text",
+                                    children="0 Transactions",
+                                    color="gray",
+                                    variant="light",
+                                ),
+                            ],
+                            gap="sm",
+                        ),
                         dmc.Button(
                             "Export",
                             variant="light",
-                            leftSection=DashIconify(icon="mdi:lock-outline", width=18),
+                            leftSection=DashIconify(icon="mdi:download", width=18),
                         ),
                     ],
                 ),
@@ -381,14 +401,14 @@ def transactions_card():
                 gap="sm",
                 children=[
                     dmc.Button(
-                        "Filtern",
+                        "Filter",
                         id="tx-filter-btn",
                         variant="light",
                         leftSection=DashIconify(icon="mdi:tune-variant", width=18),
                     ),
                     dmc.TextInput(
                         id="tx-search",
-                        placeholder="Buchungen durchsuchen...",
+                        placeholder="Search ticker or company...",
                         rightSection=DashIconify(icon="mdi:magnify", width=18),
                         rightSectionPointerEvents="none",
                         size="md",
@@ -397,7 +417,7 @@ def transactions_card():
                 ],
             ),
             dmc.Table(
-                highlightOnHover=False,
+                highlightOnHover=True,
                 withTableBorder=False,
                 withColumnBorders=False,
                 verticalSpacing="sm",
@@ -405,30 +425,136 @@ def transactions_card():
                     dmc.TableThead(
                         dmc.TableTr(
                             children=[
-                                dmc.TableTh(_th_sortable("Datum")),
-                                dmc.TableTh(_th_sortable("Name")),
-                                dmc.TableTh(_th_sortable("Depot")),
-                                dmc.TableTh(_th_sortable("Kurs")),
-                                dmc.TableTh(_th_sortable("Steuern")),
-                                dmc.TableTh(_th_sortable("Gesamtbetrag")),
+                                # Date column
+                                dmc.TableTh(
+                                    dmc.Group(
+                                        [
+                                            dmc.Text("Date", size="sm"),
+                                            dmc.ActionIcon(
+                                                DashIconify(
+                                                    icon="mdi:chevron-down",
+                                                    width=16,
+                                                    id="sort-icon-date",
+                                                ),
+                                                id="sort-btn-date",
+                                                variant="subtle",
+                                                size="sm",
+                                            ),
+                                        ],
+                                        gap=4,
+                                        wrap="nowrap",
+                                    ),
+                                    style={"width": "180px"},
+                                ),
+                                # Name column
+                                dmc.TableTh(
+                                    dmc.Group(
+                                        [
+                                            dmc.Text("Name", size="sm"),
+                                            dmc.ActionIcon(
+                                                DashIconify(
+                                                    icon="mdi:unfold-more-horizontal",
+                                                    width=16,
+                                                    id="sort-icon-name",
+                                                    color="var(--mantine-color-dimmed)",
+                                                ),
+                                                id="sort-btn-name",
+                                                variant="subtle",
+                                                size="sm",
+                                            ),
+                                        ],
+                                        gap=4,
+                                        wrap="nowrap",
+                                    ),
+                                ),
+                                # Type column
+                                dmc.TableTh(
+                                    dmc.Group(
+                                        [
+                                            dmc.Text("Type", size="sm"),
+                                            dmc.ActionIcon(
+                                                DashIconify(
+                                                    icon="mdi:unfold-more-horizontal",
+                                                    width=16,
+                                                    id="sort-icon-type",
+                                                    color="var(--mantine-color-dimmed)",
+                                                ),
+                                                id="sort-btn-type",
+                                                variant="subtle",
+                                                size="sm",
+                                            ),
+                                        ],
+                                        gap=4,
+                                        wrap="nowrap",
+                                    ),
+                                    style={"width": "140px"},
+                                ),
+                                # Quantity/Price
+                                dmc.TableTh("Quantity/Price", style={"width": "150px"}),
+                                # Fees column
+                                dmc.TableTh(
+                                    dmc.Group(
+                                        [
+                                            dmc.Text("Fees", size="sm"),
+                                            dmc.ActionIcon(
+                                                DashIconify(
+                                                    icon="mdi:unfold-more-horizontal",
+                                                    width=16,
+                                                    id="sort-icon-fees",
+                                                    color="var(--mantine-color-dimmed)",
+                                                ),
+                                                id="sort-btn-fees",
+                                                variant="subtle",
+                                                size="sm",
+                                            ),
+                                        ],
+                                        gap=4,
+                                        wrap="nowrap",
+                                    ),
+                                    style={"width": "120px"},
+                                ),
+                                # Net Amount column
+                                dmc.TableTh(
+                                    dmc.Group(
+                                        [
+                                            dmc.Text("Net Amount", size="sm"),
+                                            dmc.ActionIcon(
+                                                DashIconify(
+                                                    icon="mdi:unfold-more-horizontal",
+                                                    width=16,
+                                                    id="sort-icon-amount",
+                                                    color="var(--mantine-color-dimmed)",
+                                                ),
+                                                id="sort-btn-amount",
+                                                variant="subtle",
+                                                size="sm",
+                                            ),
+                                        ],
+                                        gap=4,
+                                        wrap="nowrap",
+                                    ),
+                                    style={"width": "140px"},
+                                ),
                             ]
                         )
                     ),
                     dmc.TableTbody(
-                        [
+                        id="transactions-table-body",
+                        children=[
                             dmc.TableTr(
                                 children=[
                                     dmc.TableTd(
-                                        dmc.Center(dmc.Text("Keine Daten verfügbar", c="dimmed")),
+                                        dmc.Center(dmc.Text("No data available", c="dimmed")),
                                         td={"colSpan": 6},
                                         style={"height": 90},
                                     )
                                 ]
                             )
-                        ]
+                        ],
                     ),
                 ],
             ),
+            # Filter Drawer
             dmc.Drawer(
                 id="tx-filter-drawer",
                 title="Filter",
@@ -443,26 +569,10 @@ def transactions_card():
                             dmc.Stack(
                                 gap=6,
                                 children=[
-                                    dmc.Text("Konten", c="dimmed", fz="sm"),
-                                    dmc.Select(
-                                        id="tx-filter-accounts",
-                                        placeholder="Keine Konten",
-                                        data=[],
-                                        clearable=True,
-                                        size="md",
-                                        leftSection=DashIconify(
-                                            icon="mdi:layers-outline", width=18
-                                        ),
-                                    ),
-                                ],
-                            ),
-                            dmc.Stack(
-                                gap=6,
-                                children=[
-                                    dmc.Text("Zeitraum", c="dimmed", fz="sm"),
+                                    dmc.Text("Date Range", c="dimmed", fz="sm"),
                                     dmc.DatePickerInput(
                                         id="tx-filter-date",
-                                        placeholder="Zeitraum auswählen",
+                                        placeholder="Select date range",
                                         type="range",
                                         size="md",
                                         leftSection=DashIconify(
@@ -474,30 +584,16 @@ def transactions_card():
                             dmc.Stack(
                                 gap=6,
                                 children=[
-                                    dmc.Text("Assetklasse", c="dimmed", fz="sm"),
-                                    dmc.Select(
-                                        id="tx-filter-assetclass",
-                                        placeholder="Assetklasse auswählen",
-                                        data=[],
-                                        clearable=True,
-                                        size="md",
-                                        leftSection=DashIconify(icon="mdi:shape-outline", width=18),
-                                    ),
-                                ],
-                            ),
-                            dmc.Stack(
-                                gap=6,
-                                children=[
-                                    dmc.Text("Transaktionsart", c="dimmed", fz="sm"),
+                                    dmc.Text("Transaction Type", c="dimmed", fz="sm"),
                                     dmc.Select(
                                         id="tx-filter-type",
-                                        placeholder="Transaktionsart auswählen",
+                                        placeholder="Select type",
                                         data=[
-                                            {"label": "Kauf", "value": "buy"},
-                                            {"label": "Verkauf", "value": "sell"},
-                                            {"label": "Dividende", "value": "div"},
-                                            {"label": "Gebühren", "value": "fee"},
-                                            {"label": "Übertrag", "value": "trf"},
+                                            {"label": "Buy", "value": "buy"},
+                                            {"label": "Sell", "value": "sell"},
+                                            {"label": "Dividend", "value": "div"},
+                                            {"label": "Fee", "value": "fee"},
+                                            {"label": "Deposit", "value": "deposit"},
                                         ],
                                         clearable=True,
                                         size="md",
@@ -505,14 +601,6 @@ def transactions_card():
                                             icon="mdi:swap-horizontal", width=18
                                         ),
                                     ),
-                                ],
-                            ),
-                            dmc.RadioGroup(
-                                id="tx-reconcile-mode",
-                                value="none",
-                                children=[
-                                    dmc.Radio("Nur Ausgleichsbuchungen anzeigen", value="only"),
-                                    dmc.Radio("Keine Ausgleichsbuchungen anzeigen", value="none"),
                                 ],
                             ),
                         ],
@@ -529,7 +617,11 @@ def transactions_card():
                         },
                         children=dmc.Group(
                             justify="flex-end",
-                            children=[dmc.Button("Ergebnisse anzeigen", id="tx-filter-apply")],
+                            gap="sm",
+                            children=[
+                                dmc.Button("Clear", id="tx-filter-clear", variant="default"),
+                                dmc.Button("Apply", id="tx-filter-apply"),
+                            ],
                         ),
                     ),
                 ],
@@ -553,24 +645,14 @@ def transactions_card():
                                 ],
                                 size="xs",
                             ),
-                            dmc.Text("Elemente pro Seite", c="dimmed"),
+                            dmc.Text("Items per page", c="dimmed", fz="sm"),
                         ],
                     ),
                     dmc.Group(
                         gap="xs",
                         align="center",
                         children=[
-                            dmc.Text("1–0 von 0", c="dimmed"),
-                            dmc.ActionIcon(
-                                DashIconify(icon="mdi:chevron-left", width=20),
-                                variant="light",
-                                radius="xl",
-                            ),
-                            dmc.ActionIcon(
-                                DashIconify(icon="mdi:chevron-right", width=20),
-                                variant="light",
-                                radius="xl",
-                            ),
+                            dmc.Text("Showing all transactions", c="dimmed", fz="sm"),
                         ],
                     ),
                 ],

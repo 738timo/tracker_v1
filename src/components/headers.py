@@ -66,7 +66,14 @@ def header_investments():
                         size="sm",
                     ),
                     dmc.Button(
-                        "Hinzufügen",
+                        "New",
+                        id="btn-new-portfolio",
+                        leftSection=DashIconify(icon="mdi:folder-plus", width=18),
+                        variant="light",
+                        size="md",
+                    ),
+                    dmc.Button(
+                        "Upload",
                         id="btn-add-asset",
                         leftSection=DashIconify(icon="mdi:plus", width=18),
                         size="md",

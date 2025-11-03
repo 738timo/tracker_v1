@@ -4,3 +4,5 @@ plotly
 pandas
 python-dotenv
 pytest
+SQLAlchemy>=2.0
+
